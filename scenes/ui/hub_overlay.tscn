@@ -1,0 +1,37 @@
+[gd_scene load_steps=2 format=3 uid="uid://hub_overlay"]
+
+[ext_resource type="Script" path="res://scripts/ui/hub_overlay.gd" id="1_script"]
+
+[node name="HubOverlay" type="CanvasLayer"]
+layer = 1
+script = ExtResource("1_script")
+
+[node name="Margin" type="MarginContainer" parent="."]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = -16.0
+offset_bottom = 88.0
+grow_horizontal = 2
+
+[node name="VBox" type="VBoxContainer" parent="Margin"]
+theme_override_constants/separation = 4
+
+[node name="TitleLabel" type="Label" parent="Margin/VBox"]
+theme_override_font_sizes/font_size = 20
+text = "Training Hub"
+
+[node name="HintLabel" type="Label" parent="Margin/VBox"]
+theme_override_colors/font_color = Color(0.82, 0.86, 0.92, 1)
+autowrap_mode = 2
+text = "Walk right to the Run Gate to begin  |  ESC: Run Settings  |  E: Talk"
+
+[node name="DifficultyLabel" type="Label" parent="Margin/VBox"]
+theme_override_colors/font_color = Color(0.72, 0.86, 1, 1)
+text = "Difficulty: Normal"
+
+[node name="ProfileLabel" type="Label" parent="Margin/VBox"]
+theme_override_colors/font_color = Color(0.68, 0.72, 0.78, 1)
+theme_override_font_sizes/font_size = 12
+text = "Shards: 0"

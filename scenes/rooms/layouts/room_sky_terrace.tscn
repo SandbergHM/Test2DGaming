@@ -1,0 +1,152 @@
+[gd_scene load_steps=9 format=3 uid="uid://room_sky_terrace"]
+
+[sub_resource type="RectangleShape2D" id="floor_shape"]
+size = Vector2(1200, 40)
+
+[sub_resource type="RectangleShape2D" id="wall_shape"]
+size = Vector2(40, 320)
+
+[sub_resource type="RectangleShape2D" id="terrace_mid_shape"]
+size = Vector2(300, 20)
+
+[sub_resource type="RectangleShape2D" id="terrace_high_shape"]
+size = Vector2(260, 20)
+
+[sub_resource type="RectangleShape2D" id="hanging_shape"]
+size = Vector2(200, 20)
+
+[sub_resource type="RectangleShape2D" id="ramp_shape"]
+size = Vector2(80, 20)
+
+[sub_resource type="RectangleShape2D" id="float_shape"]
+size = Vector2(120, 20)
+
+[node name="RoomSkyTerrace" type="Node2D"]
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(0, 200)
+collision_layer = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("floor_shape")
+
+[node name="Visual" type="Polygon2D" parent="Floor"]
+color = Color(0.2, 0.24, 0.3, 1)
+polygon = PackedVector2Array(-600, -20, 600, -20, 600, 20, -600, 20)
+
+[node name="WallLeft" type="StaticBody2D" parent="."]
+position = Vector2(-620, 40)
+collision_layer = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallLeft"]
+shape = SubResource("wall_shape")
+
+[node name="Visual" type="Polygon2D" parent="WallLeft"]
+color = Color(0.24, 0.28, 0.34, 1)
+polygon = PackedVector2Array(-20, -160, 20, -160, 20, 160, -20, 160)
+
+[node name="WallRight" type="StaticBody2D" parent="."]
+position = Vector2(620, 40)
+collision_layer = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallRight"]
+shape = SubResource("wall_shape")
+
+[node name="Visual" type="Polygon2D" parent="WallRight"]
+color = Color(0.24, 0.28, 0.34, 1)
+polygon = PackedVector2Array(-20, -160, 20, -160, 20, 160, -20, 160)
+
+[node name="MidTerraceLeft" type="StaticBody2D" parent="."]
+position = Vector2(-280, 90)
+collision_layer = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MidTerraceLeft"]
+shape = SubResource("terrace_mid_shape")
+
+[node name="Visual" type="Polygon2D" parent="MidTerraceLeft"]
+color = Color(0.3, 0.34, 0.4, 1)
+polygon = PackedVector2Array(-150, -10, 150, -10, 150, 10, -150, 10)
+
+[node name="HighTerraceRight" type="StaticBody2D" parent="."]
+position = Vector2(260, 20)
+collision_layer = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HighTerraceRight"]
+shape = SubResource("terrace_high_shape")
+
+[node name="Visual" type="Polygon2D" parent="HighTerraceRight"]
+color = Color(0.34, 0.38, 0.46, 1)
+polygon = PackedVector2Array(-130, -10, 130, -10, 130, 10, -130, 10)
+
+[node name="HangingPlatform" type="StaticBody2D" parent="."]
+position = Vector2(-420, -50)
+collision_layer = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HangingPlatform"]
+shape = SubResource("hanging_shape")
+
+[node name="Visual" type="Polygon2D" parent="HangingPlatform"]
+color = Color(0.46, 0.42, 0.3, 1)
+polygon = PackedVector2Array(-100, -10, 100, -10, 100, 10, -100, 10)
+
+[node name="FloatingPlatform" type="StaticBody2D" parent="."]
+position = Vector2(80, -80)
+collision_layer = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FloatingPlatform"]
+shape = SubResource("float_shape")
+
+[node name="Visual" type="Polygon2D" parent="FloatingPlatform"]
+color = Color(0.4, 0.36, 0.5, 1)
+polygon = PackedVector2Array(-60, -10, 60, -10, 60, 10, -60, 10)
+
+[node name="StepUp" type="StaticBody2D" parent="."]
+position = Vector2(40, 160)
+collision_layer = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StepUp"]
+shape = SubResource("ramp_shape")
+
+[node name="Visual" type="Polygon2D" parent="StepUp"]
+color = Color(0.32, 0.36, 0.42, 1)
+polygon = PackedVector2Array(-40, -10, 40, -10, 40, 10, -40, 10)
+
+[node name="PlayerSpawn" type="Marker2D" parent="."]
+position = Vector2(-500, 160)
+
+[node name="EnemySpawnPoints" type="Node2D" parent="."]
+
+[node name="FloorLeft" type="Marker2D" parent="EnemySpawnPoints"]
+position = Vector2(-300, 160)
+
+[node name="FloorRight" type="Marker2D" parent="EnemySpawnPoints"]
+position = Vector2(400, 160)
+
+[node name="MidTerrace" type="Marker2D" parent="EnemySpawnPoints"]
+position = Vector2(-280, 60)
+
+[node name="HighTerrace" type="Marker2D" parent="EnemySpawnPoints"]
+position = Vector2(260, -10)
+
+[node name="Hanging" type="Marker2D" parent="EnemySpawnPoints"]
+position = Vector2(-420, -80)
+
+[node name="Floating" type="Marker2D" parent="EnemySpawnPoints"]
+position = Vector2(80, -110)
+
+[node name="PropSpawnPoints" type="Node2D" parent="."]
+
+[node name="FloorMidCrate" type="Marker2D" parent="PropSpawnPoints"]
+position = Vector2(-100, 160)
+
+[node name="MidTerraceCrate" type="Marker2D" parent="PropSpawnPoints"]
+position = Vector2(-360, 60)
+
+[node name="HighTerraceCrate" type="Marker2D" parent="PropSpawnPoints"]
+position = Vector2(340, -10)
+
+[node name="HangingCrate" type="Marker2D" parent="PropSpawnPoints"]
+position = Vector2(-420, -80)
+
+[node name="FloatingCrate" type="Marker2D" parent="PropSpawnPoints"]
+position = Vector2(80, -110)

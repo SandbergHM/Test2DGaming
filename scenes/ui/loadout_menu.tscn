@@ -1,0 +1,214 @@
+[gd_scene load_steps=2 format=3 uid="uid://loadout_menu"]
+
+[ext_resource type="Script" path="res://scripts/ui/loadout_menu.gd" id="1_script"]
+
+[node name="LoadoutMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.06, 0.1, 0.88)
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = -280.0
+offset_right = 360.0
+offset_bottom = 280.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitleLabel" type="Label" parent="Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Run Settings"
+horizontal_alignment = 1
+
+[node name="DifficultyLabel" type="Label" parent="Panel/Margin/VBox"]
+layout_mode = 2
+text = "Difficulty"
+horizontal_alignment = 1
+
+[node name="DifficultyOption" type="OptionButton" parent="Panel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="DifficultyHintLabel" type="Label" parent="Panel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.8, 0.86, 1)
+theme_override_font_sizes/font_size = 12
+text = "Standard elite schedule and relic odds."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="ShardsLabel" type="Label" parent="Panel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.88, 1, 1)
+text = "Shards: 0"
+horizontal_alignment = 1
+
+[node name="Tabs" type="TabContainer" parent="Panel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Loadout" type="VBoxContainer" parent="Panel/Margin/VBox/Tabs"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LoadoutHint" type="Label" parent="Panel/Margin/VBox/Tabs/Loadout"]
+layout_mode = 2
+text = "Configure per-run loadout (meta-unlocked content only)."
+autowrap_mode = 2
+
+[node name="Columns" type="HBoxContainer" parent="Panel/Margin/VBox/Tabs/Loadout"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+
+[node name="SpellColumn" type="VBoxContainer" parent="Panel/Margin/VBox/Tabs/Loadout/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+theme_override_constants/separation = 8
+
+[node name="SpellHeader" type="Label" parent="Panel/Margin/VBox/Tabs/Loadout/Columns/SpellColumn"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Spells"
+
+[node name="SpellScroll" type="ScrollContainer" parent="Panel/Margin/VBox/Tabs/Loadout/Columns/SpellColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="SpellList" type="VBoxContainer" parent="Panel/Margin/VBox/Tabs/Loadout/Columns/SpellColumn/SpellScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="RelicColumn" type="VBoxContainer" parent="Panel/Margin/VBox/Tabs/Loadout/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+theme_override_constants/separation = 8
+
+[node name="RelicHeader" type="Label" parent="Panel/Margin/VBox/Tabs/Loadout/Columns/RelicColumn"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Relics"
+
+[node name="RelicScroll" type="ScrollContainer" parent="Panel/Margin/VBox/Tabs/Loadout/Columns/RelicColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="RelicList" type="VBoxContainer" parent="Panel/Margin/VBox/Tabs/Loadout/Columns/RelicColumn/RelicScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Unlocks" type="VBoxContainer" parent="Panel/Margin/VBox/Tabs"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="UnlockHint" type="Label" parent="Panel/Margin/VBox/Tabs/Unlocks"]
+layout_mode = 2
+text = "Spend shards from completed runs to permanently unlock spells and relics for loadout and rewards."
+autowrap_mode = 2
+
+[node name="UnlockColumns" type="HBoxContainer" parent="Panel/Margin/VBox/Tabs/Unlocks"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+
+[node name="UnlockSpellColumn" type="VBoxContainer" parent="Panel/Margin/VBox/Tabs/Unlocks/UnlockColumns"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+theme_override_constants/separation = 8
+
+[node name="UnlockSpellHeader" type="Label" parent="Panel/Margin/VBox/Tabs/Unlocks/UnlockColumns/UnlockSpellColumn"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Spells"
+
+[node name="UnlockSpellScroll" type="ScrollContainer" parent="Panel/Margin/VBox/Tabs/Unlocks/UnlockColumns/UnlockSpellColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="UnlockSpellList" type="VBoxContainer" parent="Panel/Margin/VBox/Tabs/Unlocks/UnlockColumns/UnlockSpellColumn/UnlockSpellScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="UnlockRelicColumn" type="VBoxContainer" parent="Panel/Margin/VBox/Tabs/Unlocks/UnlockColumns"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+theme_override_constants/separation = 8
+
+[node name="UnlockRelicHeader" type="Label" parent="Panel/Margin/VBox/Tabs/Unlocks/UnlockColumns/UnlockRelicColumn"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Relics"
+
+[node name="UnlockRelicScroll" type="ScrollContainer" parent="Panel/Margin/VBox/Tabs/Unlocks/UnlockColumns/UnlockRelicColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="UnlockRelicList" type="VBoxContainer" parent="Panel/Margin/VBox/Tabs/Unlocks/UnlockColumns/UnlockRelicColumn/UnlockRelicScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Buttons" type="HBoxContainer" parent="Panel/Margin/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 16
+
+[node name="ResetButton" type="Button" parent="Panel/Margin/VBox/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Reset Loadout"
+
+[node name="BackButton" type="Button" parent="Panel/Margin/VBox/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Resume"

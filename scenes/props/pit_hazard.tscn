@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3 uid="uid://pit_hazard"]
+
+[ext_resource type="Script" path="res://scripts/props/pit_hazard.gd" id="1_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pit"]
+size = Vector2(200, 170)
+
+[node name="PitHazard" type="Area2D"]
+collision_layer = 0
+collision_mask = 6
+monitoring = true
+monitorable = false
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_pit")
+
+[node name="Visual" type="Polygon2D" parent="."]
+color = Color(0.05, 0.02, 0.1, 0.92)
+polygon = PackedVector2Array(-100, -59.5, 100, -59.5, 92, 85, -92, 85)
+
+[node name="Rim" type="Line2D" parent="."]
+width = 3.0
+default_color = Color(0.55, 0.15, 0.22, 0.85)
+points = PackedVector2Array(-100, -59.5, 100, -59.5)

@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://spell_bolt"]
+
+[ext_resource type="Script" path="res://scripts/spell/spell_projectile.gd" id="1_script"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bolt"]
+radius = 6.0
+
+[node name="SpellBolt" type="RigidBody2D"]
+collision_layer = 8
+collision_mask = 7
+contact_monitor = true
+max_contacts_reported = 8
+gravity_scale = 0.0
+linear_damp = 0.65
+mass = 0.35
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_bolt")
+
+[node name="Visual" type="Polygon2D" parent="."]
+color = Color(0.35, 0.75, 1, 1)
+polygon = PackedVector2Array(-6, 0, 0, -5, 10, 0, 0, 5)

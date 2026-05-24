@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://c41h4bnhcswlu"]
+
+[ext_resource type="Script" uid="uid://d1swabseufcrk" path="res://scripts/player/player.gd" id="1_player"]
+[ext_resource type="Script" uid="uid://uyqldkpxyvfl" path="res://scripts/spell/spell_caster.gd" id="2_caster"]
+[ext_resource type="Script" uid="uid://ve777htw37ma" path="res://scripts/common/health.gd" id="3_health"]
+[ext_resource type="Script" uid="uid://bjtxoaqp1m30k" path="res://scripts/ui/screen_shake.gd" id="4_shake"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_player"]
+height = 24.0
+
+[node name="Player" type="CharacterBody2D" unique_id=323507194]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=872360029]
+shape = SubResource("CapsuleShape2D_player")
+
+[node name="Visual" type="Polygon2D" parent="." unique_id=1155049426]
+color = Color(0.2, 0.85, 0.45, 1)
+polygon = PackedVector2Array(-10, -14, 10, -14, 12, 0, 10, 14, -10, 14, -12, 0)
+
+[node name="AimPivot" type="Node2D" parent="." unique_id=1033006999]
+
+[node name="AimLine" type="Line2D" parent="AimPivot" unique_id=2142208751]
+points = PackedVector2Array(0, 0, 48, 0)
+width = 2.0
+default_color = Color(0.9, 0.9, 0.3, 0.6)
+
+[node name="CastPoint" type="Marker2D" parent="AimPivot" unique_id=210636241]
+position = Vector2(20, 0)
+
+[node name="SpellCaster" type="Node2D" parent="." unique_id=1161932796]
+script = ExtResource("2_caster")
+
+[node name="Health" type="Node" parent="." unique_id=889417426]
+script = ExtResource("3_health")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=396123913]
+zoom = Vector2(1.5, 1.5)
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+script = ExtResource("4_shake")

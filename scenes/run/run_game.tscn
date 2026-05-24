@@ -1,0 +1,26 @@
+[gd_scene load_steps=6 format=3 uid="uid://run_game"]
+
+[ext_resource type="Script" path="res://scripts/run/run_game.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://run_hud" path="res://scenes/ui/run_hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" uid="uid://hub_overlay" path="res://scenes/ui/hub_overlay.tscn" id="3b_hub"]
+[ext_resource type="PackedScene" uid="uid://upgrade_picker" path="res://scenes/ui/upgrade_picker.tscn" id="4_picker"]
+[ext_resource type="PackedScene" uid="uid://end_screen" path="res://scenes/ui/end_screen.tscn" id="5_end"]
+[ext_resource type="PackedScene" uid="uid://loadout_menu" path="res://scenes/ui/loadout_menu.tscn" id="6_loadout"]
+
+[node name="RunGame" type="Node"]
+script = ExtResource("1_script")
+
+[node name="WorldRoot" type="Node2D" parent="."]
+
+[node name="UI" type="CanvasLayer" parent="."]
+process_mode = 3
+
+[node name="RunHUD" parent="UI" instance=ExtResource("3_hud")]
+
+[node name="HubOverlay" parent="UI" instance=ExtResource("3b_hub")]
+
+[node name="UpgradePicker" parent="UI" instance=ExtResource("4_picker")]
+
+[node name="EndScreen" parent="UI" instance=ExtResource("5_end")]
+
+[node name="LoadoutMenu" parent="UI" instance=ExtResource("6_loadout")]

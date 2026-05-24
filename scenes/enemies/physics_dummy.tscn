@@ -1,0 +1,5 @@
+[gd_scene load_steps=4 format=3 uid="uid://physics_dummy"]
+
+[ext_resource type="PackedScene" uid="uid://enemy_grunt" path="res://scenes/enemies/enemy_grunt.tscn" id="1_grunt"]
+
+[node name="PhysicsDummy" instance=ExtResource("1_grunt")]

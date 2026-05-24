@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://spike_hazard"]
+
+[ext_resource type="Script" path="res://scripts/props/spike_hazard.gd" id="1_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_spike"]
+size = Vector2(140, 24)
+
+[node name="SpikeHazard" type="Area2D"]
+collision_layer = 0
+collision_mask = 6
+monitoring = true
+monitorable = false
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_spike")
+
+[node name="Visual" type="Polygon2D" parent="."]
+position = Vector2(0, -3.6)
+color = Color(0.75, 0.18, 0.14, 0.95)
+polygon = PackedVector2Array(-70, 11.7, -46.2, -14.3, -23.1, 11.7, 0, -14.3, 23.1, 11.7, 46.2, -14.3, 70, 11.7)

@@ -1,0 +1,216 @@
+[gd_scene load_steps=6 format=3 uid="uid://hub_scene"]
+
+[ext_resource type="Script" path="res://scripts/hub/hub.gd" id="1_hub"]
+[ext_resource type="Script" path="res://scripts/hub/hub_npc.gd" id="2_npc"]
+
+[sub_resource type="RectangleShape2D" id="floor_shape"]
+size = Vector2(1200, 40)
+
+[sub_resource type="RectangleShape2D" id="wall_shape"]
+size = Vector2(40, 320)
+
+[sub_resource type="RectangleShape2D" id="gate_shape"]
+size = Vector2(72, 120)
+
+[node name="Hub" type="Node2D"]
+script = ExtResource("1_hub")
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="MainFloor" type="StaticBody2D" parent="World"]
+position = Vector2(0, 200)
+collision_layer = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/MainFloor"]
+shape = SubResource("floor_shape")
+
+[node name="Visual" type="Polygon2D" parent="World/MainFloor"]
+color = Color(0.2, 0.24, 0.3, 1)
+polygon = PackedVector2Array(-600, -20, 600, -20, 600, 20, -600, 20)
+
+[node name="WallLeft" type="StaticBody2D" parent="World"]
+position = Vector2(-620, 40)
+collision_layer = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/WallLeft"]
+shape = SubResource("wall_shape")
+
+[node name="WallRight" type="StaticBody2D" parent="World"]
+position = Vector2(620, 40)
+collision_layer = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/WallRight"]
+shape = SubResource("wall_shape")
+
+[node name="TrainingPlatform" type="StaticBody2D" parent="World"]
+position = Vector2(-120, 120)
+collision_layer = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/TrainingPlatform"]
+position = Vector2(0, 0)
+shape = SubResource("floor_shape")
+scale = Vector2(0.35, 0.55)
+
+[node name="Visual" type="Polygon2D" parent="World/TrainingPlatform"]
+color = Color(0.3, 0.34, 0.4, 1)
+polygon = PackedVector2Array(-210, -11, 210, -11, 210, 11, -210, 11)
+
+[node name="CenterCratePad" type="StaticBody2D" parent="World"]
+position = Vector2(80, 140)
+collision_layer = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/CenterCratePad"]
+shape = SubResource("floor_shape")
+scale = Vector2(0.28, 0.45)
+
+[node name="Visual" type="Polygon2D" parent="World/CenterCratePad"]
+color = Color(0.32, 0.36, 0.42, 1)
+polygon = PackedVector2Array(-168, -9, 168, -9, 168, 9, -168, 9)
+
+[node name="Props" type="Node2D" parent="."]
+
+[node name="CrateSpawns" type="Node2D" parent="."]
+
+[node name="CrateA" type="Marker2D" parent="CrateSpawns"]
+position = Vector2(-40, 118)
+
+[node name="CrateB" type="Marker2D" parent="CrateSpawns"]
+position = Vector2(40, 118)
+
+[node name="CrateC" type="Marker2D" parent="CrateSpawns"]
+position = Vector2(120, 118)
+
+[node name="CrateD" type="Marker2D" parent="CrateSpawns"]
+position = Vector2(200, 118)
+
+[node name="CrateE" type="Marker2D" parent="CrateSpawns"]
+position = Vector2(0, 118)
+
+[node name="NPCs" type="Node2D" parent="."]
+
+[node name="Archivist" type="Node2D" parent="NPCs"]
+position = Vector2(-280, 166)
+script = ExtResource("2_npc")
+display_name = "Archivist"
+placeholder_dialogue = "Relic records are still being catalogued. Check back after your next run."
+
+[node name="Body" type="Polygon2D" parent="NPCs/Archivist"]
+color = Color(0.55, 0.72, 0.95, 1)
+polygon = PackedVector2Array(-8, -18, 8, -18, 10, 18, -10, 18)
+
+[node name="InteractArea" type="Area2D" parent="NPCs/Archivist"]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPCs/Archivist/InteractArea"]
+shape = SubResource("gate_shape")
+scale = Vector2(0.55, 0.45)
+
+[node name="NamePlate" type="Node2D" parent="NPCs/Archivist"]
+position = Vector2(0, -28)
+
+[node name="Label" type="Label" parent="NPCs/Archivist/NamePlate"]
+offset_left = -40.0
+offset_top = -12.0
+offset_right = 40.0
+offset_bottom = 12.0
+theme_override_font_sizes/font_size = 12
+text = "Archivist"
+horizontal_alignment = 1
+
+[node name="DialoguePanel" type="PanelContainer" parent="NPCs/Archivist"]
+offset_left = -120.0
+offset_top = -92.0
+offset_right = 120.0
+offset_bottom = -36.0
+
+[node name="Margin" type="MarginContainer" parent="NPCs/Archivist/DialoguePanel"]
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="NPCs/Archivist/DialoguePanel/Margin"]
+
+[node name="BodyLabel" type="Label" parent="NPCs/Archivist/DialoguePanel/Margin/VBox"]
+custom_minimum_size = Vector2(200, 0)
+autowrap_mode = 2
+text = "..."
+
+[node name="Quartermaster" type="Node2D" parent="NPCs"]
+position = Vector2(-80, 166)
+script = ExtResource("2_npc")
+display_name = "Quartermaster"
+placeholder_dialogue = "Loadout and unlocks live in Run Settings (ESC). I'll stock supplies later."
+
+[node name="Body" type="Polygon2D" parent="NPCs/Quartermaster"]
+color = Color(0.95, 0.72, 0.45, 1)
+polygon = PackedVector2Array(-8, -18, 8, -18, 10, 18, -10, 18)
+
+[node name="InteractArea" type="Area2D" parent="NPCs/Quartermaster"]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPCs/Quartermaster/InteractArea"]
+shape = SubResource("gate_shape")
+scale = Vector2(0.55, 0.45)
+
+[node name="NamePlate" type="Node2D" parent="NPCs/Quartermaster"]
+position = Vector2(0, -28)
+
+[node name="Label" type="Label" parent="NPCs/Quartermaster/NamePlate"]
+offset_left = -52.0
+offset_top = -12.0
+offset_right = 52.0
+offset_bottom = 12.0
+theme_override_font_sizes/font_size = 12
+text = "Quartermaster"
+horizontal_alignment = 1
+
+[node name="DialoguePanel" type="PanelContainer" parent="NPCs/Quartermaster"]
+offset_left = -120.0
+offset_top = -92.0
+offset_right = 120.0
+offset_bottom = -36.0
+
+[node name="Margin" type="MarginContainer" parent="NPCs/Quartermaster/DialoguePanel"]
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="NPCs/Quartermaster/DialoguePanel/Margin"]
+
+[node name="BodyLabel" type="Label" parent="NPCs/Quartermaster/DialoguePanel/Margin/VBox"]
+custom_minimum_size = Vector2(200, 0)
+autowrap_mode = 2
+text = "..."
+
+[node name="PlayerSpawn" type="Marker2D" parent="."]
+position = Vector2(-480, 166)
+
+[node name="RunGate" type="Area2D" parent="."]
+position = Vector2(520, 150)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RunGate"]
+shape = SubResource("gate_shape")
+
+[node name="GateVisual" type="Polygon2D" parent="RunGate"]
+color = Color(0.35, 0.95, 0.65, 0.55)
+polygon = PackedVector2Array(-36, -60, 36, -60, 36, 60, -36, 60)
+
+[node name="GateGlow" type="Polygon2D" parent="RunGate"]
+color = Color(0.5, 1, 0.75, 0.25)
+polygon = PackedVector2Array(-48, -72, 48, -72, 48, 72, -48, 72)
+
+[node name="GateLabel" type="Label" parent="RunGate"]
+offset_left = -56.0
+offset_top = -88.0
+offset_right = 56.0
+offset_bottom = -68.0
+theme_override_colors/font_color = Color(0.65, 1, 0.8, 1)
+theme_override_font_sizes/font_size = 14
+text = "Run Gate"
+horizontal_alignment = 1

@@ -1,0 +1,40 @@
+[gd_scene load_steps=5 format=3 uid="uid://enemy_grunt"]
+
+[ext_resource type="Script" path="res://scripts/enemies/physics_enemy.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/common/health.gd" id="2_health"]
+[ext_resource type="Script" path="res://scripts/ui/damage_health_bar.gd" id="3_bar"]
+
+[sub_resource type="CircleShape2D" id="body_shape"]
+radius = 14.0
+
+[sub_resource type="CircleShape2D" id="hurt_shape"]
+radius = 21.0
+
+[node name="EnemyGrunt" type="RigidBody2D"]
+collision_layer = 4
+collision_mask = 5
+mass = 1.2
+linear_damp = 1.5
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("body_shape")
+
+[node name="Visual" type="Polygon2D" parent="."]
+color = Color(0.9, 0.32, 0.35, 1)
+polygon = PackedVector2Array(0, -16, 14, 0, 0, 16, -14, 0)
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitoring = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("hurt_shape")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("2_health")
+max_health = 60
+
+[node name="DamageHealthBar" type="Node2D" parent="."]
+script = ExtResource("3_bar")

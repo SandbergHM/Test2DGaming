@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://c161my2k0kfgy"]
+
+[sub_resource type="RectangleShape2D" id="floor_shape"]
+size = Vector2(800, 40)
+
+[sub_resource type="RectangleShape2D" id="wall_shape"]
+size = Vector2(40, 400)
+
+[sub_resource type="RectangleShape2D" id="plat_shape"]
+size = Vector2(160, 26)
+
+[node name="ArenaColumns" type="Node2D" unique_id=1739908082]
+
+[node name="World" type="Node2D" parent="." unique_id=290641816]
+
+[node name="FloorLeft" type="StaticBody2D" parent="World" unique_id=10418422]
+position = Vector2(-280, 200)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/FloorLeft" unique_id=1274158878]
+scale = Vector2(0.28, 1)
+shape = SubResource("floor_shape")
+
+[node name="Visual" type="Polygon2D" parent="World/FloorLeft" unique_id=675326276]
+color = Color(0.23, 0.27, 0.32, 1)
+polygon = PackedVector2Array(-112, -20, 112, -20, 112, 20, -112, 20)
+
+[node name="FloorRight" type="StaticBody2D" parent="World" unique_id=1200209279]
+position = Vector2(280, 200)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/FloorRight" unique_id=6145418]
+scale = Vector2(0.28, 1)
+shape = SubResource("floor_shape")
+
+[node name="Visual" type="Polygon2D" parent="World/FloorRight" unique_id=1528797484]
+color = Color(0.23, 0.27, 0.32, 1)
+polygon = PackedVector2Array(-112, -20, 112, -20, 112, 20, -112, 20)
+
+[node name="WallLeft" type="StaticBody2D" parent="World" unique_id=523705383]
+position = Vector2(-420, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/WallLeft" unique_id=1335867614]
+shape = SubResource("wall_shape")
+
+[node name="WallRight" type="StaticBody2D" parent="World" unique_id=1052851555]
+position = Vector2(420, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/WallRight" unique_id=1597969696]
+shape = SubResource("wall_shape")
+
+[node name="LeftMid" type="StaticBody2D" parent="World" unique_id=2106121426]
+position = Vector2(-260, 108)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/LeftMid" unique_id=834700129]
+shape = SubResource("plat_shape")
+
+[node name="Visual" type="Polygon2D" parent="World/LeftMid" unique_id=1375859717]
+color = Color(0.33, 0.37, 0.42, 1)
+polygon = PackedVector2Array(-80, -13, 80, -13, 80, 13, -80, 13)
+
+[node name="LeftHigh" type="StaticBody2D" parent="World" unique_id=292697260]
+position = Vector2(-260, 44)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/LeftHigh" unique_id=1590299609]
+shape = SubResource("plat_shape")
+
+[node name="Visual" type="Polygon2D" parent="World/LeftHigh" unique_id=705527058]
+color = Color(0.35, 0.39, 0.44, 1)
+polygon = PackedVector2Array(-80, -13, 80, -13, 80, 13, -80, 13)
+
+[node name="RightMid" type="StaticBody2D" parent="World" unique_id=562411653]
+position = Vector2(260, 108)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/RightMid" unique_id=1777300079]
+shape = SubResource("plat_shape")
+
+[node name="Visual" type="Polygon2D" parent="World/RightMid" unique_id=1172662107]
+color = Color(0.33, 0.37, 0.42, 1)
+polygon = PackedVector2Array(-80, -13, 80, -13, 80, 13, -80, 13)
+
+[node name="RightHigh" type="StaticBody2D" parent="World" unique_id=985718193]
+position = Vector2(260, 44)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/RightHigh" unique_id=1099825975]
+shape = SubResource("plat_shape")
+
+[node name="Visual" type="Polygon2D" parent="World/RightHigh" unique_id=1080681932]
+color = Color(0.35, 0.39, 0.44, 1)
+polygon = PackedVector2Array(-80, -13, 80, -13, 80, 13, -80, 13)
+
+[node name="CenterWalkway" type="StaticBody2D" parent="World" unique_id=572316512]
+position = Vector2(0, 147)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/CenterWalkway" unique_id=191036635]
+scale = Vector2(1.35, 1)
+shape = SubResource("plat_shape")
+
+[node name="Visual" type="Polygon2D" parent="World/CenterWalkway" unique_id=1666364474]
+color = Color(0.28, 0.32, 0.37, 1)
+polygon = PackedVector2Array(-108, -13, 108, -13, 108, 13, -108, 13)
+
+[node name="CenterWalkway2" type="StaticBody2D" parent="World" unique_id=1717332223]
+position = Vector2(0, 75)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/CenterWalkway2" unique_id=1394083836]
+scale = Vector2(1.35, 1)
+shape = SubResource("plat_shape")
+
+[node name="Visual" type="Polygon2D" parent="World/CenterWalkway2" unique_id=1805782299]
+color = Color(0.28, 0.32, 0.37, 1)
+polygon = PackedVector2Array(-108, -13, 108, -13, 108, 13, -108, 13)
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=33943260]
+position = Vector2(-300, 166)
+
+[node name="EnemySpawnPoints" type="Node2D" parent="." unique_id=80734036]
+
+[node name="Spawn1" type="Marker2D" parent="EnemySpawnPoints" unique_id=1457752628]
+position = Vector2(-260, 144)
+
+[node name="Spawn2" type="Marker2D" parent="EnemySpawnPoints" unique_id=1211139471]
+position = Vector2(-260, 80)
+
+[node name="Spawn3" type="Marker2D" parent="EnemySpawnPoints" unique_id=1317987776]
+position = Vector2(260, 144)
+
+[node name="Spawn4" type="Marker2D" parent="EnemySpawnPoints" unique_id=1189550277]
+position = Vector2(260, 80)
+
+[node name="Spawn5" type="Marker2D" parent="EnemySpawnPoints" unique_id=424156729]
+position = Vector2(0, 92)
+
+[node name="Spawn6" type="Marker2D" parent="EnemySpawnPoints" unique_id=1877504801]
+position = Vector2(-260, 16)
+
+[node name="PropSpawnPoints" type="Node2D" parent="." unique_id=338128284]
+
+[node name="Prop1" type="Marker2D" parent="PropSpawnPoints" unique_id=258365393]
+position = Vector2(-200, 166)
+
+[node name="Prop2" type="Marker2D" parent="PropSpawnPoints" unique_id=1015417566]
+position = Vector2(200, 166)
+
+[node name="Prop3" type="Marker2D" parent="PropSpawnPoints" unique_id=1034037114]
+position = Vector2(0, 92)
