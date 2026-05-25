@@ -27,6 +27,7 @@ const HOOKWELL_DPS: int = 4
 const HOOKWELL_POP_RADIUS: float = 72.0
 const HOOKWELL_POP_DAMAGE: int = 12
 const HOOKWELL_POP_IMPULSE: float = 420.0
+const EMBER_HOOK_BURN_RADIUS: float = 56.0
 
 
 static func setup_player(player: CharacterBody2D) -> void:
@@ -174,6 +175,38 @@ static func on_grapple_latched(anchor: Vector2) -> void:
 	if not RunManager.has_relic(RelicRegistry.HOOKWELL_ANCHOR):
 		return
 	_spawn_hookwell(anchor)
+
+
+## Called by SpellProjectile when a bolt hits an enemy.
+static func on_bolt_hit_enemy(body: Node) -> void:
+	if RunManager.has_relic(RelicRegistry.STATIC_CHARGE) and body.has_method("apply_status"):
+		body.apply_status(StatusController.Element.SHOCK)
+
+
+## Called by SpellForceBurst for each enemy struck by the burst.
+static func on_burst_hit_enemy(body: Node) -> void:
+	if RunManager.has_relic(RelicRegistry.SOAKING_BURST) and body.has_method("apply_status"):
+		body.apply_status(StatusController.Element.WET)
+
+
+## Called by SpellGravityWell each time an enemy's dwell-tick fires.
+static func on_well_tick_enemy(body: Node) -> void:
+	if RunManager.has_relic(RelicRegistry.CRYO_WELL) and body.has_method("apply_status"):
+		body.apply_status(StatusController.Element.FREEZE)
+
+
+## Called by the player when they arrive at their grapple anchor.
+static func on_grapple_arrived(center: Vector2) -> void:
+	if not RunManager.has_relic(RelicRegistry.EMBER_HOOK):
+		return
+	var tree := _get_tree()
+	if tree == null:
+		return
+	for enemy: Node in tree.get_nodes_in_group("enemy"):
+		if not enemy.has_method("apply_status"):
+			continue
+		if (enemy as Node2D).global_position.distance_to(center) <= EMBER_HOOK_BURN_RADIUS:
+			enemy.apply_status(StatusController.Element.BURN)
 
 
 static func try_kinetic_ram(player: CharacterBody2D) -> void:

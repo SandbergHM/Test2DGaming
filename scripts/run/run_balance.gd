@@ -37,6 +37,22 @@ const ARENA_FALL_MIN_HP := 1
 const ARENA_FALL_RESPAWN_COOLDOWN := 1.25
 
 ## Player capsule needs this much vertical gap between surfaces (see player_squeeze_prevention.gd).
+## Status / elemental system
+const STATUS_MAX_STACKS: int = 4
+const STATUS_TICK_RATE: float = 0.5
+const BURN_TICK_DAMAGE: int = 4
+const BURN_DURATION: float = 4.0
+const SHOCK_DURATION: float = 3.0
+const FREEZE_DURATION: float = 3.0
+const WET_DURATION: float = 5.0
+## Force multiplier when frozen — 1 stack → 70 %, 4 stacks → 40 %.
+const FREEZE_SLOW_FACTOR_LIGHT: float = 0.70
+const FREEZE_SLOW_FACTOR_HEAVY: float = 0.40
+const WET_FREEZE_STUN_DURATION: float = 1.0
+const WET_SHOCK_BONUS_DAMAGE: int = 12
+const THERMAL_SHOCK_DAMAGE: int = 20
+const SHOCK_ARC_RANGE: float = 200.0
+
 const SQUEEZE_CLEARANCE_BUFFER := 6.0
 const SQUEEZE_NUDGE := 12.0
 const SQUEEZE_MAX_CORRECTIONS := 4

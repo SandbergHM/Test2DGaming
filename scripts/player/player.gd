@@ -223,6 +223,7 @@ func _apply_grapple_movement(delta: float) -> void:
 	if distance <= GRAPPLE_ARRIVE_DISTANCE:
 		global_position = _grapple_anchor
 		velocity = Vector2.ZERO
+		RelicEffects.on_grapple_arrived(_grapple_anchor)
 		cancel_grapple()
 		return
 	var direction := to_anchor / distance

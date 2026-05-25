@@ -83,6 +83,7 @@ func _apply_burst(center: Vector2) -> void:
 			var target := collider as Node2D
 			var brittle_mult: float = RelicEffects.get_brittle_damage_multiplier(target)
 			CombatDamage.apply_to(collider, damage, brittle_mult, false, hit_dir)
+			RelicEffects.on_burst_hit_enemy(collider)
 		elif collider.is_in_group("crate") and collider.has_method("take_damage"):
 			var crate_damage: int = maxi(1, int(float(damage) * 0.75))
 			collider.take_damage(crate_damage)

@@ -15,6 +15,10 @@ const RICOCHET_PARADOX := "ricochet_paradox"
 const OVERCHARGE_CORE := "overcharge_core"
 const HOOKWELL_ANCHOR := "hookwell_anchor"
 const KINETIC_RAM := "kinetic_ram"
+const STATIC_CHARGE := "static_charge"
+const SOAKING_BURST := "soaking_burst"
+const CRYO_WELL := "cryo_well"
+const EMBER_HOOK := "ember_hook"
 
 static var _definitions: Dictionary = {}
 
@@ -135,6 +139,34 @@ static func _ensure_loaded() -> void:
 		"Kinetic Ram",
 		"Sprint into enemies to slam them for damage and heavy knockback.",
 		RelicDefinition.Rarity.LEGENDARY,
+	)
+	_register(
+		STATIC_CHARGE,
+		"Static Charge",
+		"Bolt applies Shock to every enemy it strikes.",
+		RelicDefinition.Rarity.RARE,
+		[SpellRegistry.BOLT],
+	)
+	_register(
+		SOAKING_BURST,
+		"Soaking Burst",
+		"Force Burst drenches every enemy in its radius with Wet.",
+		RelicDefinition.Rarity.NORMAL,
+		[SpellRegistry.BURST],
+	)
+	_register(
+		CRYO_WELL,
+		"Cryo Well",
+		"Gravity Well chills enemies each second they dwell inside it, applying Freeze.",
+		RelicDefinition.Rarity.RARE,
+		[SpellRegistry.WELL],
+	)
+	_register(
+		EMBER_HOOK,
+		"Ember Hook",
+		"Arriving at your grapple anchor scorches nearby enemies with Burn.",
+		RelicDefinition.Rarity.NORMAL,
+		[SpellRegistry.GRAPPLE],
 	)
 
 

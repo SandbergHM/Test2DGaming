@@ -64,5 +64,6 @@ func _process(delta: float) -> void:
 			var brittle_mult: float = RelicEffects.get_brittle_damage_multiplier(body)
 			var hit_dir := CombatDamage.hit_direction_from_source(global_position, body)
 			CombatDamage.apply_to(body, damage_per_second, brittle_mult, false, hit_dir)
+			RelicEffects.on_well_tick_enemy(body)
 			ticks = 0.0
 		body.set_meta("gravity_well_ticks", ticks)

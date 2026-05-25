@@ -83,6 +83,9 @@ func _physics_process(delta: float) -> void:
 	var player := _get_player()
 	if player == null:
 		return
+	if _status_controller != null and _status_controller.is_stunned():
+		_cancel_boss_slam()
+		return
 	var offset: Vector2 = player.global_position - global_position
 	var distance: float = offset.length()
 	if distance > _definition.aggro_range:

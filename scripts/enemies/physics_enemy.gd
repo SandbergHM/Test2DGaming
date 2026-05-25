@@ -20,11 +20,15 @@ var _rest_visual_modulate: Color = Color.WHITE
 var _hit_flash_left: float = 0.0
 var _hit_flash_critical: bool = false
 var _killed_by_environment: bool = false
+var _status_controller: StatusController
 
 
 func _ready() -> void:
 	add_to_group("enemy")
 	health.died.connect(_on_died)
+	_status_controller = StatusController.new()
+	_status_controller.name = "StatusController"
+	add_child(_status_controller)
 	if _definition == null:
 		call_deferred("_apply_default_definition")
 
@@ -107,6 +111,9 @@ func _physics_process(delta: float) -> void:
 	var player := _get_player()
 	if player == null:
 		return
+	if _status_controller != null and _status_controller.is_stunned():
+		_cancel_windup()
+		return
 	var offset: Vector2 = player.global_position - global_position
 	var distance: float = offset.length()
 	if distance > _definition.aggro_range:
@@ -179,7 +186,8 @@ func _execute_lunge() -> void:
 
 
 func _execute_lunge_in_direction(direction: Vector2) -> void:
-	apply_central_impulse(direction.normalized() * _definition.lunge_impulse * RunManager.get_room_enemy_force_mult())
+	var slow: float = _status_controller.get_slow_factor() if _status_controller else 1.0
+	apply_central_impulse(direction.normalized() * _definition.lunge_impulse * RunManager.get_room_enemy_force_mult() * slow)
 	_lunge_cooldown = _definition.lunge_cooldown
 
 
@@ -202,15 +210,22 @@ func _try_contact_damage_player() -> void:
 		_contact_cooldown = _definition.contact_cooldown
 
 
+func apply_status(element: StatusController.Element, stacks: int = 1) -> void:
+	if _status_controller != null:
+		_status_controller.apply(element, stacks)
+
+
 func _apply_chase(direction: Vector2) -> void:
-	apply_central_force(direction * _definition.chase_force * mass * RunManager.get_room_enemy_force_mult())
+	var slow: float = _status_controller.get_slow_factor() if _status_controller else 1.0
+	apply_central_force(direction * _definition.chase_force * mass * RunManager.get_room_enemy_force_mult() * slow)
 
 
 func _apply_chase_flee(player: CharacterBody2D, direction: Vector2) -> void:
+	var slow: float = _status_controller.get_slow_factor() if _status_controller else 1.0
 	if _should_flee(player, direction):
-		apply_central_force(-direction * _definition.chase_force * mass * 1.15 * RunManager.get_room_enemy_force_mult())
+		apply_central_force(-direction * _definition.chase_force * mass * 1.15 * RunManager.get_room_enemy_force_mult() * slow)
 	else:
-		apply_central_force(direction * _definition.chase_force * mass * RunManager.get_room_enemy_force_mult())
+		apply_central_force(direction * _definition.chase_force * mass * RunManager.get_room_enemy_force_mult() * slow)
 
 
 func _should_flee(player: CharacterBody2D, direction: Vector2) -> bool:
@@ -261,8 +276,18 @@ func _flash_hit(is_critical: bool = false) -> void:
 		visual.modulate = Color(1.4, 1.4, 1.4, 1.0)
 
 
+func _get_resting_modulate() -> Color:
+	if _status_controller == null:
+		return _rest_visual_modulate
+	var intensity: float = _status_controller.get_status_intensity()
+	if intensity <= 0.0:
+		return _rest_visual_modulate
+	return _rest_visual_modulate.lerp(_status_controller.get_status_color(), intensity)
+
+
 func _update_hit_flash(delta: float) -> void:
 	if _hit_flash_left <= 0.0:
+		visual.modulate = _get_resting_modulate()
 		return
 	var duration: float = 0.12 if _hit_flash_critical else 0.1
 	_hit_flash_left = maxf(_hit_flash_left - delta, 0.0)
@@ -270,9 +295,9 @@ func _update_hit_flash(delta: float) -> void:
 	var flash_color: Color = (
 		Color(1.55, 0.42, 0.42, 1.0) if _hit_flash_critical else Color(1.4, 1.4, 1.4, 1.0)
 	)
-	visual.modulate = _rest_visual_modulate.lerp(flash_color, t)
+	visual.modulate = _get_resting_modulate().lerp(flash_color, t)
 	if _hit_flash_left <= 0.0:
-		visual.modulate = _rest_visual_modulate
+		visual.modulate = _get_resting_modulate()
 
 
 func kill_from_environment() -> void:

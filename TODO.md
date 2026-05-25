@@ -18,7 +18,6 @@ Tiny tweaks, outsized impact.
 - [x] **Jump buffering** — queue a jump press for ~0.1 s before landing.
 - [x] **Dash** — `Shift` triggers a horizontal burst with brief i-frames; base movement (not a spell).
   - Future: relic synergy that arms bomb crates the dash passes through.
-- [ ] **Wall slide / wall jump** — required for vertical layouts; gate behind a meta unlock.
 - [x] **Camera shake & freeze frames** — `HitFeedback` shakes on crit, player hit, bomb,
   overcharge, boss hit, enemy death; brief `Engine.time_scale` hit-stop on crit/bomb/boss/overcharge.
 
@@ -26,10 +25,10 @@ Tiny tweaks, outsized impact.
 
 A shared status system on every damageable body that unlocks content combinatorially.
 
-- [ ] **`StatusController`** node on `PhysicsEnemy` and boss
+- [x] **`StatusController`** node on `PhysicsEnemy` and boss
   - Tracks stacks + duration per element: BURN, SHOCK, FREEZE, WET.
   - Drives tick damage, visual overlay, slow factor.
-- [ ] **Tag spells & relics with elements**
+- [x] **Tag spells & relics with elements**
   - Bolt → SHOCK, Gravity Well → FREEZE on dwell, Force Burst → WET (small AoE).
   - Grapple impact → BURN on latched target.
 - [ ] **Element reactions** (status × status)
@@ -55,7 +54,6 @@ A shared status system on every damageable body that unlocks content combinatori
   - Guaranteed encounter; guaranteed Rare+ relic drop.
 - [ ] **More room layouts**
   - Target: 4–6 new layouts so the rotation feels fresh past room 5.
-  - Include vertical layouts that pay off Wall jump if shipped.
 
 ## 4. Hub depth
 

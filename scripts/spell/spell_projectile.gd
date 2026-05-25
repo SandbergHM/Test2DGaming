@@ -78,6 +78,7 @@ func _on_body_entered(body: Node2D) -> void:
 			HitSpark.spawn(hit_pos)
 	if spell_id == SpellRegistry.BOLT and hit_enemy:
 		RelicEffects.on_bolt_hit(self, body, hit_pos)
+		RelicEffects.on_bolt_hit_enemy(body)
 	var should_destroy := true
 	if pierce_remaining > 0 and hit_enemy:
 		pierce_remaining -= 1
